@@ -650,7 +650,7 @@
                  Height="15"
                  Transparent="yes"
                  NoPrefix="yes"
-                 Text="Vimrc Configuration" />
+                 Text="{\WixUI_Font_Title}Vimrc Configuration" />
         <Control Id="BehaviorGroupBox"
                  Type="GroupBox"
                  X="10"
