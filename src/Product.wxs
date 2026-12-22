@@ -241,8 +241,7 @@
         <Directory Id="VimRuntimeDir"
                    Name="vim$(var.ProductVersionMajor)$(var.ProductVersionMinor)" />
         <Component Id="RegistryComponent"
-                   Guid="1096A971-8841-432E-9346-B71D1731D51A"
-                   KeyPath="yes">
+                   Guid="1096A971-8841-432E-9346-B71D1731D51A">
           <RegistryKey Id="Registry.Entry.Clsid.default"
                        Root="HKCR"
                        Key="CLSID\{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
@@ -257,7 +256,8 @@
                        ForceCreateOnInstall="yes"
                        ForceDeleteOnUninstall="yes">
             <RegistryValue Type="string"
-                           Value="[VimRuntimeDir]$(var.GvimExtFolder)\gvimext.dll" />
+                           Value="[VimRuntimeDir]$(var.GvimExtFolder)\gvimext.dll"
+                           KeyPath="yes" />
             <RegistryValue Type="string"
                            Name="ThreadingModel"
                            Value="Apartment" />
