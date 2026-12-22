@@ -366,7 +366,7 @@
                         Directory="ProgramMenuApplicationFolder"
                         On="uninstall" />
           <RegistryValue Root="HKCU"
-                         Key="Software\[ProductName]"
+                         Key="Software\Vim MSI"
                          Name="StartMenuShortcutsComponent"
                          Type="integer"
                          Value="1"
@@ -395,7 +395,7 @@
                   Arguments="-R"
                   WorkingDirectory="VimRuntimeDir" />
         <RegistryValue Root="HKCU"
-                       Key="Software\[ProductName]"
+                       Key="Software\Vim MSI"
                        Name="DesktopShortcutsComponent"
                        Type="integer"
                        Value="1"
