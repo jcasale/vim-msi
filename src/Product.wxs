@@ -58,7 +58,7 @@
     <SetProperty Id="VimrcBehaviorCompatible"
                  Before="VimrcBehaviorCompatible"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vi compatible.\rset compatible\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vi compatible.\rset compatible\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcBehaviorCompatible"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -69,7 +69,7 @@
     <SetProperty Id="VimrcBehaviorOriginal"
                  Before="VimrcBehaviorOriginal"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim's default behavior.\rif \&amp;compatible\r  set nocompatible\rendif\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim's default behavior.\rif \&amp;compatible\r  set nocompatible\rendif\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcBehaviorOriginal"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -80,7 +80,7 @@
     <SetProperty Id="VimrcBehaviorDefault"
                  Before="VimrcBehaviorDefault"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim with some enhancements.\rsource $VIMRUNTIME\/defaults.vim\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim with some enhancements.\rsource $VIMRUNTIME\/defaults.vim\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcBehaviorDefault"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -91,7 +91,7 @@
     <SetProperty Id="VimrcBehaviorEnhanced"
                  Before="VimrcBehaviorEnhanced"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim with all enhancements.\rsource $VIMRUNTIME\/vimrc_example.vim\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim with all enhancements.\rsource $VIMRUNTIME\/vimrc_example.vim\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcBehaviorEnhanced"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -102,7 +102,7 @@
     <SetProperty Id="VimrcMappings"
                  Before="VimrcMappings"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Remap a few keys for Windows behavior.\rsource $VIMRUNTIME\/mswin.vim\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Remap a few keys for Windows behavior.\rsource $VIMRUNTIME\/mswin.vim\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcMappings"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -113,7 +113,7 @@
     <SetProperty Id="VimrcMouseXterm"
                  Before="VimrcMouseXterm"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Unix way).\rbehave xterm\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Unix way).\rbehave xterm\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcMouseXterm"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -124,7 +124,7 @@
     <SetProperty Id="VimrcMouseWindows"
                  Before="VimrcMouseWindows"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Windows way).\rbehave mswin\r\r&amp;/g&quot; -c wq &quot;[VimFolder]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Windows way).\rbehave mswin\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcMouseWindows"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -135,7 +135,7 @@
     <SetProperty Id="OleRegisterInstall"
                  Before="OleRegisterInstall"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]gvim.exe&quot; -silent -register" />
+                 Value="&quot;[VimRuntimeDir]gvim.exe&quot; -silent -register" />
     <CustomAction Id="OleRegisterInstall"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -146,7 +146,7 @@
     <SetProperty Id="OleRegisterRollback"
                  Before="OleRegisterRollback"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]gvim.exe&quot; -silent -unregister"/>
+                 Value="&quot;[VimRuntimeDir]gvim.exe&quot; -silent -unregister"/>
     <CustomAction Id="OleRegisterRollback"
                   DllEntry="WixQuietExec"
                   Execute="rollback"
@@ -157,7 +157,7 @@
     <SetProperty Id="OleRegisterUninstall"
                  Before="OleRegisterUninstall"
                  Sequence="execute"
-                 Value="&quot;[INSTALLDIR]gvim.exe&quot; -silent -unregister" />
+                 Value="&quot;[VimRuntimeDir]gvim.exe&quot; -silent -unregister" />
     <CustomAction Id="OleRegisterUninstall"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -211,14 +211,14 @@
     <?endif?>
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="VimFolder"
+      <Directory Id="INSTALLDIR"
                  Name="vim">
         <Component Id="DefaultVimrcComponent">
           <File Id="fil30026CAE7DF1D1F6F3496B2C32AF0DED"
                 KeyPath="yes"
                 Source="$(var.SrcDirectory)\_vimrc" />
         </Component>
-        <Directory Id="INSTALLDIR"
+        <Directory Id="VimRuntimeDir"
                    Name="vim$(var.ProductVersionMajor)$(var.ProductVersionMinor)" />
         <Component Id="RegistryComponent"
                    Guid="1096A971-8841-432E-9346-B71D1731D51A"
@@ -237,7 +237,7 @@
                        ForceCreateOnInstall="yes"
                        ForceDeleteOnUninstall="yes">
             <RegistryValue Type="string"
-                           Value="[INSTALLDIR]$(var.GvimExtFolder)\gvimext.dll" />
+                           Value="[VimRuntimeDir]$(var.GvimExtFolder)\gvimext.dll" />
             <RegistryValue Type="string"
                            Name="ThreadingModel"
                            Value="Apartment" />
@@ -261,7 +261,7 @@
                          Key="SOFTWARE\Vim\Gvim"
                          Type="string"
                          Name="path"
-                         Value="[INSTALLDIR]gvim.exe" />
+                         Value="[VimRuntimeDir]gvim.exe" />
           <RegistryKey Id="Registry.Open.With"
                        Root="HKCR"
                        Key="*\OpenWithList\gvim.exe"
@@ -276,13 +276,13 @@
                        ForceCreateOnInstall="yes"
                        ForceDeleteOnUninstall="yes">
             <RegistryValue Type="string"
-                           Value="&quot;[INSTALLDIR]gvim.exe&quot; &quot;%1&quot;" />
+                           Value="&quot;[VimRuntimeDir]gvim.exe&quot; &quot;%1&quot;" />
           </RegistryKey>
         </Component>
       </Directory>
     </StandardDirectory>
 
-    <ComponentGroup Id="ProductComponents" Directory="INSTALLDIR">
+    <ComponentGroup Id="ProductComponents" Directory="VimRuntimeDir">
       <Files Include="$(var.ProductSource)\**" />
     </ComponentGroup>
 
@@ -293,54 +293,54 @@
           <Shortcut Id="StartMenuShortcutsComponent.gVim.Diff"
                     Name="gVim Diff"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]gvim.exe"
+                    Target="[VimRuntimeDir]gvim.exe"
                     Arguments="-d"
-                    WorkingDirectory="INSTALLDIR" />
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.gVim.Easy"
                     Name="gVim Easy"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]gvim.exe"
+                    Target="[VimRuntimeDir]gvim.exe"
                     Arguments="-y"
-                    WorkingDirectory="INSTALLDIR" />
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.gVim.ReadOnly"
                     Name="gVim Read-only"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]gvim.exe"
+                    Target="[VimRuntimeDir]gvim.exe"
                     Arguments="-R"
-                    WorkingDirectory="INSTALLDIR" />
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.gVim"
                     Name="gVim"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]gvim.exe"
-                    WorkingDirectory="INSTALLDIR" />
+                    Target="[VimRuntimeDir]gvim.exe"
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.gVim.Help"
                     Name="gVim Help"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]gvim.exe"
+                    Target="[VimRuntimeDir]gvim.exe"
                     Arguments="-c H"
-                    WorkingDirectory="INSTALLDIR" />
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.Vim.Diff"
                     Name="Vim Diff"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]vim.exe"
+                    Target="[VimRuntimeDir]vim.exe"
                     Arguments="-d"
-                    WorkingDirectory="INSTALLDIR" />
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.Vim.Tutor"
                     Name="Vim tutor"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]vimtutor.bat"
-                    WorkingDirectory="INSTALLDIR" />
+                    Target="[VimRuntimeDir]vimtutor.bat"
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.Vim"
                     Name="Vim"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]vim.exe"
-                    WorkingDirectory="INSTALLDIR" />
+                    Target="[VimRuntimeDir]vim.exe"
+                    WorkingDirectory="VimRuntimeDir" />
           <Shortcut Id="StartMenuShortcutsComponent.Vim.ReadOnly"
                     Name="Vim Read-only"
                     Description="Vi Improved - A Text Editor"
-                    Target="[INSTALLDIR]vim.exe"
+                    Target="[VimRuntimeDir]vim.exe"
                     Arguments="-R"
-                    WorkingDirectory="INSTALLDIR" />
+                    WorkingDirectory="VimRuntimeDir" />
           <util:InternetShortcut Id="StartMenuShortcutsComponent.VimOnline"
                                  Name="Vim Online"
                                  Type="url"
@@ -363,20 +363,20 @@
         <Shortcut Id="DesktopShortcutsComponent.gVim"
                   Name="gVim $(var.ProductVersionMajor).$(var.ProductVersionMinor)"
                   Description="Vi Improved - A Text Editor"
-                  Target="[INSTALLDIR]gvim.exe"
-                  WorkingDirectory="INSTALLDIR" />
+                  Target="[VimRuntimeDir]gvim.exe"
+                  WorkingDirectory="VimRuntimeDir" />
         <Shortcut Id="DesktopShortcutsComponent.gVim.Easy"
                   Name="gVim Easy $(var.ProductVersionMajor).$(var.ProductVersionMinor)"
                   Description="Vi Improved - A Text Editor"
-                  Target="[INSTALLDIR]gvim.exe"
+                  Target="[VimRuntimeDir]gvim.exe"
                   Arguments="-y"
-                  WorkingDirectory="INSTALLDIR" />
+                  WorkingDirectory="VimRuntimeDir" />
         <Shortcut Id="DesktopShortcutsComponent.gVim.ReadOnly"
                   Name="gVim Read only $(var.ProductVersionMajor).$(var.ProductVersionMinor)"
                   Description="Vi Improved - A Text Editor"
-                  Target="[INSTALLDIR]gvim.exe"
+                  Target="[VimRuntimeDir]gvim.exe"
                   Arguments="-R"
-                  WorkingDirectory="INSTALLDIR" />
+                  WorkingDirectory="VimRuntimeDir" />
         <RegistryValue Root="HKCU"
                        Key="Software\[ProductName]"
                        Name="DesktopShortcutsComponent"
