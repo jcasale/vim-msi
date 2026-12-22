@@ -24,6 +24,9 @@
                Description="Adds Vim to the &quot;Open With...&quot; list and installs an entry in the popup menu for the right mouse button so that you can edit any file with Vim."
                Title="Shell Integration">
         <ComponentRef Id="RegistryComponent" />
+        <?if $(sys.BUILDARCH) ~= "x64" ?>
+          <ComponentRef Id="ShellIntegration32Component" />
+        <?endif?>
       </Feature>
       <Feature Id="DesktopShortcuts"
                Description="Create desktop icons for gVim."
@@ -298,6 +301,44 @@
         </Component>
       </Directory>
     </StandardDirectory>
+
+    <?if $(sys.BUILDARCH) ~= "x64" ?>
+      <StandardDirectory Id="ProgramFilesFolder">
+        <Component Id="ShellIntegration32Component"
+                   Bitness="always32">
+          <RegistryKey Id="Registry.GvimExt32.Clsid"
+                       Root="HKCR"
+                       Key="CLSID\{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
+                       ForceCreateOnInstall="yes"
+                       ForceDeleteOnUninstall="yes">
+            <RegistryValue Type="string"
+                           Value="Vim Shell Extension" />
+            <RegistryKey Key="InProcServer32">
+              <RegistryValue Id="Registry.GvimExt32.InProcServer32"
+                             Type="string"
+                             Value="[VimRuntimeDir]GvimExt32\gvimext.dll"
+                             KeyPath="yes" />
+              <RegistryValue Id="Registry.GvimExt32.ThreadingModel"
+                             Type="string"
+                             Name="ThreadingModel"
+                             Value="Apartment" />
+            </RegistryKey>
+          </RegistryKey>
+          <RegistryValue Id="Registry.GvimExt32.Approved"
+                         Root="HKLM"
+                         Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved"
+                         Type="string"
+                         Name="{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
+                         Value="Vim Shell Extension" />
+          <RegistryValue Id="Registry.GvimExt32.GvimPath"
+                         Root="HKLM"
+                         Key="SOFTWARE\Vim\Gvim"
+                         Type="string"
+                         Name="path"
+                         Value="[VimRuntimeDir]gvim.exe" />
+        </Component>
+      </StandardDirectory>
+    <?endif?>
 
     <ComponentGroup Id="ProductComponents" Directory="VimRuntimeDir">
       <Files Include="$(var.ProductSource)\**" />
