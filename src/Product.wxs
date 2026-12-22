@@ -19,6 +19,7 @@
              Title="Vim for Windows"
              AllowAbsent="no">
       <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="InstallDirRegistryComponent" />
       <Feature Id="ShellIntegration"
                Description="Adds Vim to the &quot;Open With...&quot; list and installs an entry in the popup menu for the right mouse button so that you can edit any file with Vim."
                Title="Shell Integration">
@@ -210,6 +211,14 @@
       <?error Unsupported architecture: $(sys.BUILDARCH) ?>
     <?endif?>
 
+    <Property Id="INSTALLDIR" Secure="yes">
+      <RegistrySearch Id="InstallDirRegistrySearch"
+                      Root="HKLM"
+                      Key="SOFTWARE\Vim MSI"
+                      Name="InstallDir"
+                      Type="raw" />
+    </Property>
+
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLDIR"
                  Name="vim">
@@ -217,6 +226,14 @@
           <File Id="fil30026CAE7DF1D1F6F3496B2C32AF0DED"
                 KeyPath="yes"
                 Source="$(var.SrcDirectory)\_vimrc" />
+        </Component>
+        <Component Id="InstallDirRegistryComponent">
+          <RegistryValue Root="HKLM"
+                         Key="SOFTWARE\Vim MSI"
+                         Name="InstallDir"
+                         Type="string"
+                         Value="[INSTALLDIR]"
+                         KeyPath="yes" />
         </Component>
         <Directory Id="VimRuntimeDir"
                    Name="vim$(var.ProductVersionMajor)$(var.ProductVersionMinor)" />
