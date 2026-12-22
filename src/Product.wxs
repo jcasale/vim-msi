@@ -430,7 +430,7 @@
                   Arguments="-y"
                   WorkingDirectory="VimRuntimeDir" />
         <Shortcut Id="DesktopShortcutsComponent.gVim.ReadOnly"
-                  Name="gVim Read only $(var.ProductVersionMajor).$(var.ProductVersionMinor)"
+                  Name="gVim Read-only $(var.ProductVersionMajor).$(var.ProductVersionMinor)"
                   Description="Vi Improved - A Text Editor"
                   Target="[VimRuntimeDir]gvim.exe"
                   Arguments="-R"
