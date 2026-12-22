@@ -174,25 +174,25 @@
               Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="VimrcBehaviorCompatible"
               After="OleRegisterInstall"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;compatible&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;compatible&quot;" />
       <Custom Action="VimrcBehaviorOriginal"
               After="VimrcBehaviorCompatible"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;original&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;original&quot;" />
       <Custom Action="VimrcBehaviorDefault"
               After="VimrcBehaviorOriginal"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;default&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;default&quot;" />
       <Custom Action="VimrcBehaviorEnhanced"
               After="VimrcBehaviorDefault"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;enhanced&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;enhanced&quot;" />
       <Custom Action="VimrcMappings"
               After="VimrcBehaviorEnhanced"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MAPPINGS = &quot;windows&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MAPPINGS = &quot;windows&quot;" />
       <Custom Action="VimrcMouseXterm"
               After="VimrcMappings"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MOUSE = &quot;xterm&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MOUSE = &quot;xterm&quot;" />
       <Custom Action="VimrcMouseWindows"
               After="VimrcMouseXterm"
-              Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MOUSE = &quot;windows&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MOUSE = &quot;windows&quot;" />
       <Custom Action="OleRegisterUninstall"
               Before="RemoveFiles"
               Condition="REMOVE~=&quot;ALL&quot;" />
