@@ -117,7 +117,7 @@
     <SetProperty Id="VimrcMouseXterm"
                  Before="VimrcMouseXterm"
                  Sequence="execute"
-                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Unix way).\rbehave xterm\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Unix way).\rset selection=inclusive\rset selectmode=\rset mousemodel=extend\rset keymodel=\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcMouseXterm"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
@@ -128,7 +128,7 @@
     <SetProperty Id="VimrcMouseWindows"
                  Before="VimrcMouseWindows"
                  Sequence="execute"
-                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Windows way).\rbehave mswin\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
+                 Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Mouse behavior (the Windows way).\rset selection=exclusive\rset selectmode=mouse,key\rset mousemodel=popup\rset keymodel=startsel,stopsel\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
     <CustomAction Id="VimrcMouseWindows"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
