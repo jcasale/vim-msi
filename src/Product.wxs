@@ -168,10 +168,10 @@
     <InstallExecuteSequence>
       <Custom Action="OleRegisterRollback"
               After="InstallFiles"
-              Condition="NOT Installed" />
+              Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="OleRegisterInstall"
               After="OleRegisterRollback"
-              Condition="NOT Installed" />
+              Condition="NOT REMOVE~=&quot;ALL&quot;" />
       <Custom Action="VimrcBehaviorCompatible"
               After="OleRegisterInstall"
               Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;compatible&quot;" />
@@ -195,7 +195,7 @@
               Condition="NOT Installed AND (&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MOUSE = &quot;windows&quot;" />
       <Custom Action="OleRegisterUninstall"
               Before="RemoveFiles"
-              Condition="Installed" />
+              Condition="REMOVE~=&quot;ALL&quot;" />
     </InstallExecuteSequence>
 
     <UI>
