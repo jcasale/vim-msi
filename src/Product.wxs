@@ -10,9 +10,9 @@
     <SummaryInformation Description="Vim is an advanced text editor that seeks to provide the power of the de-facto Unix editor 'Vi', with a more complete feature set." Comments="Vim $(var.ProductTag)" />
     <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
     <Media Id="1" Cabinet="Data.cab" EmbedCab="yes" CompressionLevel="high" />
-    <Icon Id="gvim" SourceFile="$(var.ProductSource)\gvim.exe" />
+    <Icon Id="VimIcon" SourceFile="$(var.ProductSource)\gvim.exe" />
 
-    <Feature Id="Product"
+    <Feature Id="Vim"
              ConfigurableDirectory="INSTALLDIR"
              Description="Vim/Gvim binaries."
              Display="expand"
@@ -23,7 +23,7 @@
       <Feature Id="ShellIntegration"
                Description="Adds Vim to the &quot;Open With...&quot; list and installs an entry in the popup menu for the right mouse button so that you can edit any file with Vim."
                Title="Shell Integration">
-        <ComponentRef Id="RegistryComponent" />
+        <ComponentRef Id="ShellIntegrationComponent" />
         <?if $(sys.BUILDARCH) ~= "x64" ?>
           <ComponentRef Id="ShellIntegration32Component" />
         <?endif?>
@@ -46,14 +46,14 @@
       </Feature>
     </Feature>
 
-    <Property Id="Url" Value="https://www.vim.org" />
-    <Property Id="ARPPRODUCTICON" Value="gvim" />
+    <Property Id="ARPURLINFOABOUT" Value="https://www.vim.org" />
+    <Property Id="ARPPRODUCTICON" Value="VimIcon" />
     <Property Id="VIMRC_BEHAVIOR" Value="enhanced" Secure="yes" />
     <Property Id="VIMRC_MAPPINGS" Value="windows" Secure="yes" />
     <Property Id="VIMRC_MOUSE" Value="windows" Secure="yes" />
 
-    <Launch Condition="Installed OR VIMRC_BEHAVIOR = &quot;compatible&quot; OR VIMRC_BEHAVIOR = &quot;original&quot; OR VIMRC_BEHAVIOR = &quot;default&quot; OR VIMRC_BEHAVIOR = &quot;enhanced&quot;"
-            Message="The VIMRC_BEHAVIOR property must be one of &quot;compatible&quot;, &quot;original&quot;, &quot;default&quot; or &quot;enhanced&quot;." />
+    <Launch Condition="Installed OR VIMRC_BEHAVIOR = &quot;compatible&quot; OR VIMRC_BEHAVIOR = &quot;nocompatible&quot; OR VIMRC_BEHAVIOR = &quot;defaults&quot; OR VIMRC_BEHAVIOR = &quot;enhanced&quot;"
+            Message="The VIMRC_BEHAVIOR property must be one of &quot;compatible&quot;, &quot;nocompatible&quot;, &quot;defaults&quot; or &quot;enhanced&quot;." />
     <Launch Condition="Installed OR VIMRC_MAPPINGS = &quot;default&quot; OR VIMRC_MAPPINGS = &quot;windows&quot;"
             Message="The VIMRC_MAPPINGS property must be one of &quot;default&quot; or &quot;windows&quot;." />
     <Launch Condition="Installed OR VIMRC_MOUSE = &quot;default&quot; OR VIMRC_MOUSE = &quot;xterm&quot; OR VIMRC_MOUSE = &quot;windows&quot;"
@@ -70,22 +70,22 @@
                   Impersonate="no"
                   BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" />
 
-    <SetProperty Id="VimrcBehaviorOriginal"
-                 Before="VimrcBehaviorOriginal"
+    <SetProperty Id="VimrcBehaviorNocompatible"
+                 Before="VimrcBehaviorNocompatible"
                  Sequence="execute"
                  Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim's default behavior.\rif \&amp;compatible\r  set nocompatible\rendif\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
-    <CustomAction Id="VimrcBehaviorOriginal"
+    <CustomAction Id="VimrcBehaviorNocompatible"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
                   Return="check"
                   Impersonate="no"
                   BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" />
 
-    <SetProperty Id="VimrcBehaviorDefault"
-                 Before="VimrcBehaviorDefault"
+    <SetProperty Id="VimrcBehaviorDefaults"
+                 Before="VimrcBehaviorDefaults"
                  Sequence="execute"
                  Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Vim with some enhancements.\rsource $VIMRUNTIME\/defaults.vim\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
-    <CustomAction Id="VimrcBehaviorDefault"
+    <CustomAction Id="VimrcBehaviorDefaults"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
                   Return="check"
@@ -103,11 +103,11 @@
                   Impersonate="no"
                   BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" />
 
-    <SetProperty Id="VimrcMappings"
-                 Before="VimrcMappings"
+    <SetProperty Id="VimrcMappingsWindows"
+                 Before="VimrcMappingsWindows"
                  Sequence="execute"
                  Value="&quot;[VimRuntimeDir]vim.exe&quot; -N -u NONE -i NONE -n -es -c &quot;1s/.*/&quot;&quot;&quot; Remap a few keys for Windows behavior.\rsource $VIMRUNTIME\/mswin.vim\r\r&amp;/g&quot; -c wq &quot;[INSTALLDIR]_vimrc&quot;" />
-    <CustomAction Id="VimrcMappings"
+    <CustomAction Id="VimrcMappingsWindows"
                   DllEntry="WixQuietExec"
                   Execute="deferred"
                   Return="check"
@@ -182,20 +182,20 @@
       <Custom Action="VimrcMouseWindows"
               After="VimrcMouseXterm"
               Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MOUSE = &quot;windows&quot;" />
-      <Custom Action="VimrcMappings"
+      <Custom Action="VimrcMappingsWindows"
               After="VimrcMouseWindows"
               Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_MAPPINGS = &quot;windows&quot;" />
       <Custom Action="VimrcBehaviorCompatible"
-              After="VimrcMappings"
+              After="VimrcMappingsWindows"
               Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;compatible&quot;" />
-      <Custom Action="VimrcBehaviorOriginal"
+      <Custom Action="VimrcBehaviorNocompatible"
               After="VimrcBehaviorCompatible"
-              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;original&quot;" />
-      <Custom Action="VimrcBehaviorDefault"
-              After="VimrcBehaviorOriginal"
-              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;default&quot;" />
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;nocompatible&quot;" />
+      <Custom Action="VimrcBehaviorDefaults"
+              After="VimrcBehaviorNocompatible"
+              Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;defaults&quot;" />
       <Custom Action="VimrcBehaviorEnhanced"
-              After="VimrcBehaviorDefault"
+              After="VimrcBehaviorDefaults"
               Condition="(&amp;DefaultVimrc=3) AND NOT(!DefaultVimrc=3) AND VIMRC_BEHAVIOR = &quot;enhanced&quot;" />
       <Custom Action="OleRegisterUninstall"
               Before="RemoveFiles"
@@ -226,7 +226,7 @@
       <Directory Id="INSTALLDIR"
                  Name="vim">
         <Component Id="DefaultVimrcComponent">
-          <File Id="fil30026CAE7DF1D1F6F3496B2C32AF0DED"
+          <File Id="DefaultVimrcFile"
                 KeyPath="yes"
                 Source="$(var.SrcDirectory)\_vimrc" />
         </Component>
@@ -240,9 +240,9 @@
         </Component>
         <Directory Id="VimRuntimeDir"
                    Name="vim$(var.ProductVersionMajor)$(var.ProductVersionMinor)" />
-        <Component Id="RegistryComponent"
+        <Component Id="ShellIntegrationComponent"
                    Guid="1096A971-8841-432E-9346-B71D1731D51A">
-          <RegistryKey Id="Registry.Entry.Clsid.default"
+          <RegistryKey Id="Registry.GvimExt.Clsid"
                        Root="HKCR"
                        Key="CLSID\{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
                        ForceCreateOnInstall="yes"
@@ -250,7 +250,7 @@
             <RegistryValue Type="string"
                            Value="Vim Shell Extension" />
           </RegistryKey>
-          <RegistryKey Id="Registry.Entry.Clsid.InProcServer32"
+          <RegistryKey Id="Registry.GvimExt.InProcServer32"
                        Root="HKCR"
                        Key="CLSID\{51EEE242-AD87-11d3-9C1E-0090278BBD99}\InProcServer32"
                        ForceCreateOnInstall="yes"
@@ -262,7 +262,7 @@
                            Name="ThreadingModel"
                            Value="Apartment" />
           </RegistryKey>
-          <RegistryKey Id="Registry.Entry.ShellEx.ContextMenuHandlers"
+          <RegistryKey Id="Registry.GvimExt.ContextMenuHandler"
                        Root="HKCR"
                        Key="*\shellex\ContextMenuHandlers\gvim"
                        ForceCreateOnInstall="yes"
@@ -270,19 +270,19 @@
             <RegistryValue Type="string"
                            Value="{51EEE242-AD87-11d3-9C1E-0090278BBD99}" />
           </RegistryKey>
-          <RegistryValue Id="Registry.Entry.ShellExtensions.Approved"
+          <RegistryValue Id="Registry.GvimExt.Approved"
                          Root="HKLM"
                          Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved"
                          Type="string"
                          Name="{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
                          Value="Vim Shell Extension" />
-          <RegistryValue Id="Registry.Entry.Clsid.Software"
+          <RegistryValue Id="Registry.GvimExt.GvimPath"
                          Root="HKLM"
                          Key="SOFTWARE\Vim\Gvim"
                          Type="string"
                          Name="path"
                          Value="[VimRuntimeDir]gvim.exe" />
-          <RegistryKey Id="Registry.Open.With"
+          <RegistryKey Id="Registry.OpenWithList.Gvim"
                        Root="HKCR"
                        Key="*\OpenWithList\gvim.exe"
                        ForceCreateOnInstall="yes"
@@ -290,7 +290,7 @@
             <RegistryValue Type="string"
                            Value="" />
           </RegistryKey>
-          <RegistryKey Id="Registry.Entry.EditCommand"
+          <RegistryKey Id="Registry.Applications.Gvim.EditCommand"
                        Root="HKCR"
                        Key="Applications\gvim.exe\shell\edit\command"
                        ForceCreateOnInstall="yes"
@@ -402,7 +402,7 @@
           <util:InternetShortcut Id="StartMenuShortcutsComponent.VimOnline"
                                  Name="Vim Online"
                                  Type="url"
-                                 Target="[Url]"/>
+                                 Target="[ARPURLINFOABOUT]"/>
           <RemoveFolder Id="RemoveProgramMenuApplicationFolder"
                         Directory="ProgramMenuApplicationFolder"
                         On="uninstall" />
@@ -678,9 +678,9 @@
             <ListItem Text="Vi compatible"
                       Value="compatible" />
             <ListItem Text="Vim original"
-                      Value="original" />
+                      Value="nocompatible" />
             <ListItem Text="Vim with some enhancements (load defaults.vim)"
-                      Value="default" />
+                      Value="defaults" />
             <ListItem Text="Vim with all enhancements (load vimrc_example.vim)"
                       Value="enhanced" />
           </ComboBox>
