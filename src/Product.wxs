@@ -250,24 +250,18 @@
             <RegistryValue Type="string"
                            Value="{51EEE242-AD87-11d3-9C1E-0090278BBD99}" />
           </RegistryKey>
-          <RegistryKey Id="Registry.Entry.ShellExtensions.Approved"
-                       Root="HKLM"
-                       Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved"
-                       ForceCreateOnInstall="yes"
-                       ForceDeleteOnUninstall="yes">
-            <RegistryValue Type="string"
-                           Name="{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
-                           Value="Vim Shell Extension" />
-          </RegistryKey>
-          <RegistryKey Id="Registry.Entry.Clsid.Software"
-                       Root="HKLM"
-                       Key="SOFTWARE\Vim\Gvim"
-                       ForceCreateOnInstall="yes"
-                       ForceDeleteOnUninstall="yes">
-            <RegistryValue Type="string"
-                           Name="path"
-                           Value="[INSTALLDIR]gvim.exe" />
-          </RegistryKey>
+          <RegistryValue Id="Registry.Entry.ShellExtensions.Approved"
+                         Root="HKLM"
+                         Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved"
+                         Type="string"
+                         Name="{51EEE242-AD87-11d3-9C1E-0090278BBD99}"
+                         Value="Vim Shell Extension" />
+          <RegistryValue Id="Registry.Entry.Clsid.Software"
+                         Root="HKLM"
+                         Key="SOFTWARE\Vim\Gvim"
+                         Type="string"
+                         Name="path"
+                         Value="[INSTALLDIR]gvim.exe" />
           <RegistryKey Id="Registry.Open.With"
                        Root="HKCR"
                        Key="*\OpenWithList\gvim.exe"
